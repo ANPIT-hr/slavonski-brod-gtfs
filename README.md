@@ -14,33 +14,18 @@ The `latest/download/` URL never changes across versions — every new release r
 
 ## Status: alpha
 
-The feed validates cleanly (0 errors) with the official MobilityData GTFS Validator and is being tested with Google. Remaining known gaps — stop-coordinate field verification, L0 route geometry, the L4 short-pattern simplification — are tracked in [docs/known-issues.md](docs/known-issues.md).
+The feed validates cleanly (0 errors) with the official MobilityData GTFS Validator and is being tested with Google. Remaining known gaps — stop-coordinate field verification, L0 route geometry, the L4 short-pattern simplification — are tracked internally.
 
 ---
 
 ## Repository layout
 
-The data flows in three stages — original PDFs, hand-checked markdown transcriptions, then the GTFS files built from them:
+The GTFS files are built from the operator's PDF timetables via hand-checked transcriptions; those working materials and internal docs are kept out of this public repository.
 
 ```
 .
 ├── README.md                   ← this file
 ├── .gitignore
-│
-├── docs/                       ← reference & workflow documentation
-│   ├── workflow.md             ← edit → build → validate → release steps
-│   ├── gtfs-files.md           ← the eight GTFS files explained
-│   └── known-issues.md         ← TODO before v1.0
-│
-├── materials/                  ← original PDF timetables (authoritative source)
-│   ├── LINIJA_0_1-2024.pdf
-│   ├── LINIJA_1_1-2024.pdf
-│   └── ...
-│
-├── markdown/                   ← markdown transcriptions of every line's timetable
-│   ├── LINIJA_0.md
-│   ├── LINIJA_1.md
-│   └── ...
 │
 ├── gtfs/                       ← the GTFS source files (CSV, .txt extension)
 │   ├── agency.txt
@@ -59,9 +44,6 @@ The data flows in three stages — original PDFs, hand-checked markdown transcri
 │
 ├── web/                        ← interactive map viewer, timetable & trip planner
 │
-├── worksheets/                 ← working files (not part of the feed)
-│   └── stops_TODO.csv          ← worksheet for filling in real stop coordinates
-│
 └── dist/                       ← build output, gitignored
     └── slavonski-brod-gtfs.zip ← regenerated each release, attached to GitHub Releases
 ```
@@ -75,14 +57,6 @@ The published `slavonski-brod-gtfs.zip` is **not committed** — it's a build ar
 
 ---
 
-## Documentation
-
-- **[docs/workflow.md](docs/workflow.md)** — how to update the feed, build the zip, validate it, push, cut a release, and submit to Google Maps.
-- **[docs/gtfs-files.md](docs/gtfs-files.md)** — what each of the eight GTFS files contains, column by column, and when to edit it.
-- **[docs/known-issues.md](docs/known-issues.md)** — outstanding blockers and the v1.0 TODO list.
-
----
-
 ## Quick start
 
 ```bash
@@ -92,8 +66,6 @@ python3 scripts/build_feed.py
 # Validate (requires Java 11+)
 scripts/validate.sh dist/slavonski-brod-gtfs.zip
 ```
-
-See [docs/workflow.md](docs/workflow.md) for the full release flow.
 
 ---
 

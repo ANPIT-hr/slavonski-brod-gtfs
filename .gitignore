@@ -28,3 +28,10 @@ __pycache__/
 web/.env
 otp/
 shapes(1).txt
+
+# Internal docs & working materials — kept local, not published in this public repo
+docs/
+markdown/
+materials/
+worksheets/
+TODO-*.md
